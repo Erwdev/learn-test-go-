@@ -30,7 +30,9 @@ func TestWallet(t *testing.T) {
 		//the assert error will run if the err is retunrned from withdrww
 		assertError(t, err, ErrInsufficientFunds)
 		assertBalance(t, wallet, startingBalance)
-
+		//one behaviour per sub test 
+		// one checks or assert the return value prevent panic
+		// one for state change or expexted
 	}) //access value that is nil will cause RUNTIME PANIC
 }
 
