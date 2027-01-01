@@ -5,6 +5,7 @@ import (
 	"io"
 	"os"
 	"time"
+	"iter"
 )
 
 const (
@@ -29,8 +30,21 @@ func (c *ConfigureableSleeper) Sleep(){
 	c.sleep(c.duration)//this will pass c.duration into func time.duration and casted into duration object 
 }
 
+//jadi setelah range keyword ada custom iterator type 
+func countDownFrom(from int) iter.Seq[int]{
+	return func(yield func(int) bool){
+		for i:= from; i>0; i--{
+			if !yield(i){
+				return 
+			}
+		}
+	}
+}//use this iterator thingy to prevent 
+//large heap allocation and let scanner stop early on break 
+// stream item lazily instead allocating full slice
+
 func Countdown(out io.Writer, sleeper Sleeper) {
-	for i := countdownStart; i > 0; i-- {
+	for i := range countDownFrom(3) {
 		fmt.Fprintln(out, i)
 		sleeper.Sleep()
 		
