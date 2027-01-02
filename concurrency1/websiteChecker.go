@@ -29,7 +29,8 @@ func CheckWebsites(wc WebsiteChecker, urls []string) map[string]bool {
 	for _, url := range urls {
 		//in old go we need to pass url string in the anon function 
 		go func() {
-			resultChannel <- result{url, wc(url)}
+			resultChannel <- result{url, wc(url)}//do something here 
+			//here call the wc and send the result 
 		}()
 	}
 
@@ -37,11 +38,19 @@ func CheckWebsites(wc WebsiteChecker, urls []string) map[string]bool {
 		r := <- resultChannel
 		results[r.string] = r.bool
 	}
-	
-	
 	return results
 }
 
 //the () in the end is to run right after declaration
 //in order to inject or pass function as value
 //here we create another type to wrap
+
+//chan result define built in type chan with its member type result containing fields 
+// a channel of result 
+// 
+// instead of writing directly to the map 
+// send result struct for each call to wc to resultChannel with send statement
+// 
+// resultChannel <- result{url, wc(url)}
+// need to cover other method to ensure consistency other than mutex and also channel need another one like 
+// circular buffer 
